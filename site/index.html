@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UPI Card Fraud Risk Desk - Vedant Konde</title>
+<style>
+:root{--canvas:#070B19;--card:#0F172A;--acc:#635BFF;--cy:#38BDF8;
+--gr:#34D399;--co:#FB7185;--tx:#F8FAFC;--sub:#CBD5E1;--mu:#475569}
+*{margin:0;box-sizing:border-box}
+body{background:linear-gradient(160deg,#070B19,#0F172A);color:var(--tx);
+font-family:'Segoe UI',Inter,Calibri,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:48px 24px}
+.card{background:rgba(15,23,42,.85);border:1px solid rgba(148,163,184,.25);
+border-radius:14px;padding:22px}
+h1{font-size:44px;line-height:1.1} h2{font-size:22px;margin:14px 0 10px}
+.k{font-size:11px;letter-spacing:2.5px;color:var(--cy);font-weight:700;
+text-transform:uppercase;margin-bottom:12px}
+.num{font-size:46px;font-weight:800}.lab{color:var(--sub);font-size:13px;
+margin-top:6px}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.grn{color:var(--gr)} .cy{color:var(--cy)} .co{color:var(--co)}
+.acc{color:var(--acc)}
+img.ch{width:100%;border-radius:10px;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th{color:var(--sub);text-align:left;padding:9px 10px;
+border-bottom:1px solid rgba(148,163,184,.35)}
+td{padding:9px 10px;border-bottom:1px solid rgba(148,163,184,.12)}
+tr.hot td{background:rgba(56,189,248,.1)} tr.hot td:first-child{
+color:var(--cy);font-weight:700}
+input[type=range]{width:100%}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:12px
+22px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:16px}
+.small{color:var(--sub);font-size:13px;line-height:1.5}
+input[type=range]{accent-color:var(--cy)}
+#calcOut .num{font-size:38px}
+section{margin:44px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="card">
+  <div class="k">UPI / Card Fraud Risk Desk</div>
+  <h1 id="heroTitle"></h1>
+  <p class="small" style="margin-top:14px">A hybrid rule + LightGBM tiered
+  risk desk for Indian digital payments. Every figure on this page loads
+  live from the verified pipeline outputs.</p>
+  <div class="row" id="heroKpis" style="margin-top:20px"></div>
+  <a class="btn" id="repoLink" href="#">Open on GitHub</a>
+  <div class="small" style="margin-top:10px">Vedant Konde</div>
+</header>
+
+<section class="card">
+  <div class="k">Strategy backtest - test days 22-30</div>
+  <div id="stratTable"></div>
+  <img class="ch" src="assets/charts/strategies.png">
+</section>
+
+<section class="card">
+  <div class="k">Fraud concentration - rail x MCC</div>
+  <img class="ch" src="assets/charts/rail_mcc.png">
+  <img class="ch" src="assets/charts/kri_daily.png">
+</section>
+
+<section class="card">
+  <div class="k">Disputes & typology</div>
+  <img class="ch" src="assets/charts/funnel.png">
+  <img class="ch" src="assets/charts/typology.png">
+</section>
+
+<section class="card">
+  <div class="k">Model quality + drift</div>
+  <div class="row" id="modelKpis"></div>
+  <img class="ch" src="assets/charts/psi.png">
+  <h2>Explainability - top SHAP reasons on flagged txns</h2>
+  <div id="shapTable"></div>
+</section>
+
+<section class="card">
+  <div class="k">Interactive unit-economics calculator</div>
+  <p class="small">Same live formulas as the Excel simulator. Drag the
+  sliders - the P&L recomputes instantly from test-period numbers.</p>
+  <div class="row" style="margin-top:18px">
+    <div style="flex:1;min-width:220px">
+      <label class="small">FP friction: <b id="vFp"></b></label>
+      <input type="range" id="fp" min="0.005" max="0.03" step="0.001"
+             value="0.0124">
+    </div>
+    <div style="flex:1;min-width:220px">
+      <label class="small">Fraud capture: <b id="vCap"></b></label>
+      <input type="range" id="cap" min="0.50" max="0.9625" step="0.0025"
+             value="0.9625">
+    </div>
+    <div style="flex:1;min-width:220px">
+      <label class="small">Step-up drop-off: <b id="vDrop"></b></label>
+      <input type="range" id="drop" min="0.05" max="0.25" step="0.005"
+             value="0.12">
+    </div>
+  </div>
+  <div class="row" id="calcOut" style="margin-top:18px"></div>
+</section>
+
+<footer class="card">
+  <div class="k">Full case</div>
+  <p class="small">12 DuckDB queries, out-of-time LightGBM, SHAP + PSI
+  governance, live-formula Excel, 14-test verified pipeline.</p>
+  <a class="btn" id="repoLink2" href="#">github.com/Vedantk910/upi-card-fraud-risk-desk</a>
+  <div class="small" style="margin-top:14px">Vedant Konde - 2026</div>
+</footer>
+</div>
+<script>
+const D = window.SHOWCASE_DATA;
+const fmt = (x, d=2) => x.toLocaleString('en-IN', {maximumFractionDigits:d,
+  minimumFractionDigits:0});
+document.getElementById('repoLink').href = D.repo;
+document.getElementById('repoLink2').href = D.repo;
+document.getElementById('heroTitle').innerHTML =
+  `<span class="grn">${D.st.hybrid_tiered.recall_pct}%</span> fraud captured.<br>
+   <span style="color:var(--mu)">${D.st.hybrid_tiered.fpr_pct}%</span>
+   false positives.`;
+document.getElementById('heroKpis').innerHTML =
+  `<div class="card" style="flex:1"><div class="num grn">${D.st.hybrid_tiered.recall_pct}%</div>
+   <div class="lab">hybrid fraud recall @ ${D.st.hybrid_tiered.fpr_pct}% FPR</div></div>
+   <div class="card" style="flex:1"><div class="num co">${D.kri.gross_fraud_bps} bps</div>
+   <div class="lab">baseline gross fraud on ${D.kri.total_gmv_cr} Cr GMV</div></div>
+   <div class="card" style="flex:1"><div class="num cy">${D.lb.pr_auc}</div>
+   <div class="lab">LightGBM PR-AUC (out-of-time test)</div></div>`;
+document.getElementById('stratTable').innerHTML = '<table><tr><th>Strategy</th>' +
+  '<th>Prevented fraud GMV</th><th>Blocked legit GMV</th><th>Recall</th>' +
+  '<th>FPR</th></tr>' +
+  [['Baseline','0.0',false],['Rules-Only','rules_only',false],
+   ['ML Hard 0.60','ml_hard_block_060',false],['Hybrid Tiered','hybrid_tiered',true]]
+   .map(([n,k,hot]) => {
+     const s = D.st[k];
+     return `<tr class="${hot?'hot':''}"><td>${n}</td>
+      <td>Rs ${fmt(s.prevented_fraud_gmv_inr/1e5,1)} L</td>
+      <td>Rs ${fmt(s.blocked_legit_gmv_inr/1e5,1)} L</td>
+      <td>${s.recall_pct}%</td><td>${s.fpr_pct}%</td></tr>`;
+   }).join('') + '</table>';
+document.getElementById('modelKpis').innerHTML =
+  `<div class="card" style="flex:1"><div class="num cy">${D.lb.roc_auc}</div>
+   <div class="lab">ROC-AUC</div></div>
+   <div class="card" style="flex:1"><div class="num cy">${D.lb.ks_stat}</div>
+   <div class="lab">KS statistic</div></div>
+   <div class="card" style="flex:1"><div class="num grn">
+   ${D.psi[p_D.psi.length-1].psi_w1_vs_w4}</div>
+   <div class="lab">PSI model score (w1 vs w4)</div></div>`;
+document.getElementById('shapTable').innerHTML = '<table><tr><th>txn_id</th>' +
+  '<th>Top-3 SHAP reason codes</th></tr>' +
+  D.shap_top5.map(r => `<tr><td>${r.txn_id}</td><td>${r.top3_shap_reasons}</td></tr>`)
+   .join('') + '</table>';
+// live calculator
+function calc(){
+  const fp = +document.getElementById('fp').value;
+  const cap = +document.getElementById('cap').value;
+  const drop = +document.getElementById('drop').value;
+  document.getElementById('vFp').textContent = (fp*100).toFixed(2)+'%';
+  document.getElementById('vCap').textContent = (cap*100).toFixed(2)+'%';
+  document.getElementById('vDrop').textContent = (drop*100).toFixed(1)+'%';
+  const g = D.assume.test_total_gmv_inr, fg = D.assume.test_fraud_gmv_inr;
+  const A = D.assume;
+  const landed = fg*(1-cap)*(1-A.recovery_rate);
+  const ops = A.test_cb_count*(1-cap)*A.cb_ops_cost;
+  const margin = g*(1-fp)*A.take_rate*A.gm_on_take;
+  const rca = margin - landed - ops;
+  const month = rca/1e7*A.days_per_month/9;
+  document.getElementById('calcOut').innerHTML =
+    `<div class="card" style="flex:1"><div class="num co">${fmt(landed/1e5,1)} L</div>
+     <div class="lab">landed fraud net loss (test period)</div></div>
+     <div class="card" style="flex:1"><div class="num cy">${fmt(ops/1e5,1)} L</div>
+     <div class="lab">dispute ops cost</div></div>
+     <div class="card" style="flex:1"><div class="num grn">${fmt(month)} Cr/mo</div>
+     <div class="lab">net risk-adjusted contribution (scaled)</div></div>`;
+}
+document.querySelectorAll('input[type=range]').forEach(e=>e.oninput=calc);
+calc();
+</script>
+</body></html>

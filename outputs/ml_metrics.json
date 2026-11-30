@@ -1,0 +1,157 @@
+{
+  "split": {
+    "train_days": "2026-10-01..2026-10-21",
+    "test_days": "2026-10-22..2026-10-30"
+  },
+  "lightgbm": {
+    "model": "LightGBM (primary)",
+    "pr_auc": 0.9532,
+    "roc_auc": 0.9988,
+    "ks_stat": 0.971,
+    "recall_at_fpr_1p5pct": 0.9794
+  },
+  "logistic_regression": {
+    "model": "LogisticRegression (baseline)",
+    "pr_auc": 0.7432,
+    "roc_auc": 0.9919,
+    "ks_stat": 0.9255,
+    "recall_at_fpr_1p5pct": 0.833
+  },
+  "strategies_test_days22_30": {
+    "baseline": {
+      "n_fraud": 533,
+      "n_legit": 29361,
+      "tp": 0,
+      "fp": 0,
+      "n_stepup": 0,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0,
+      "fpr_pct": 0.0,
+      "prevented_fraud_gmv_inr": 0.0,
+      "blocked_legit_gmv_inr": 0.0,
+      "stepup_gmv_inr": 0.0
+    },
+    "rules_only": {
+      "n_fraud": 533,
+      "n_legit": 29361,
+      "tp": 424,
+      "fp": 324,
+      "n_stepup": 0,
+      "precision_pct": 56.68,
+      "recall_pct": 79.55,
+      "fpr_pct": 1.1,
+      "prevented_fraud_gmv_inr": 2329703.0,
+      "blocked_legit_gmv_inr": 6543664.0,
+      "stepup_gmv_inr": 0.0
+    },
+    "ml_hard_block_060": {
+      "n_fraud": 533,
+      "n_legit": 29361,
+      "tp": 472,
+      "fp": 55,
+      "n_stepup": 0,
+      "precision_pct": 89.56,
+      "recall_pct": 88.56,
+      "fpr_pct": 0.19,
+      "prevented_fraud_gmv_inr": 2678189.0,
+      "blocked_legit_gmv_inr": 414484.0,
+      "stepup_gmv_inr": 0.0
+    },
+    "hybrid_tiered": {
+      "n_fraud": 533,
+      "n_legit": 29361,
+      "tp": 513,
+      "fp": 364,
+      "n_stepup": 33,
+      "precision_pct": 58.49,
+      "recall_pct": 96.25,
+      "fpr_pct": 1.24,
+      "prevented_fraud_gmv_inr": 3000862.0,
+      "blocked_legit_gmv_inr": 6627658.0,
+      "stepup_gmv_inr": 80326.0
+    }
+  },
+  "shap_top3_reasons_n": 500,
+  "psi_drift": [
+    {
+      "feature": "log_amount",
+      "psi_w1_vs_w4": 0.0012,
+      "interpretation": "stable"
+    },
+    {
+      "feature": "account_age_days",
+      "psi_w1_vs_w4": 0.0005,
+      "interpretation": "stable"
+    },
+    {
+      "feature": "hour",
+      "psi_w1_vs_w4": 0.001,
+      "interpretation": "stable"
+    },
+    {
+      "feature": "rail_CC",
+      "psi_w1_vs_w4": 0.0,
+      "interpretation": "constant"
+    },
+    {
+      "feature": "rail_DC",
+      "psi_w1_vs_w4": 0.0,
+      "interpretation": "constant"
+    },
+    {
+      "feature": "rail_WALLET",
+      "psi_w1_vs_w4": 0.0,
+      "interpretation": "constant"
+    },
+    {
+      "feature": "mcc_Gaming_RMG",
+      "psi_w1_vs_w4": 0.0,
+      "interpretation": "constant"
+    },
+    {
+      "feature": "mcc_Travel",
+      "psi_w1_vs_w4": 0.0,
+      "interpretation": "constant"
+    },
+    {
+      "feature": "mcc_Electronics",
+      "psi_w1_vs_w4": 0.0,
+      "interpretation": "constant"
+    },
+    {
+      "feature": "mcc_Digital_Goods",
+      "psi_w1_vs_w4": 0.0,
+      "interpretation": "constant"
+    },
+    {
+      "feature": "mcc_Bill_Pay",
+      "psi_w1_vs_w4": 0.0,
+      "interpretation": "constant"
+    },
+    {
+      "feature": "mcc_Grocery_QuickCom",
+      "psi_w1_vs_w4": 0.0,
+      "interpretation": "constant"
+    },
+    {
+      "feature": "vel_15min_device",
+      "psi_w1_vs_w4": 0.0005,
+      "interpretation": "stable"
+    },
+    {
+      "feature": "vel_users_15min",
+      "psi_w1_vs_w4": 0.0,
+      "interpretation": "constant"
+    },
+    {
+      "feature": "ip_probes_30m",
+      "psi_w1_vs_w4": 0.0,
+      "interpretation": "constant"
+    },
+    {
+      "feature": "p_score_lgbm",
+      "psi_w1_vs_w4": 0.0003,
+      "interpretation": "stable"
+    }
+  ]
+}

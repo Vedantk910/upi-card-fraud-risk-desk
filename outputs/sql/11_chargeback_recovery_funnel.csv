@@ -1,0 +1,2 @@
+total_txns,charged_back_txns,recovered,written_off,cb_rate_pct,recovery_rate_pct,written_off_gmv_cr,net_writeoff_bps
+100000,1618.0,476.0,1142.0,1.618,29.42,0.55,235.28

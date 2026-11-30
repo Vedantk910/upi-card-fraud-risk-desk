@@ -1,0 +1,41 @@
+{
+  "genesis": "0000000000000000000000000000000000000000000000000000000000000000",
+  "records": [
+    {
+      "file": "data/transactions_100k.csv",
+      "sha256": "361c93b80863e4cd7e3553f0933a4025e465a2986f8cc26e20c11545e7902006",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "link": "a42d85b8bd3fd8676869d05d4ce37bcfe600eed86c120853ecef43b07a2c835c"
+    },
+    {
+      "file": "outputs/sql/01_baseline_kris.csv",
+      "sha256": "2d8a925994c984b3cdef55105fb12d20d1c9c6aa6f19e6103c48ba7e7f5cb406",
+      "prev": "a42d85b8bd3fd8676869d05d4ce37bcfe600eed86c120853ecef43b07a2c835c",
+      "link": "2978d154ee00be47c5339184e68243b00c721b1a40bef66fefd8f2b57405268a"
+    },
+    {
+      "file": "outputs/ml_metrics.json",
+      "sha256": "2f41d9c39816a857aabe094823b10eaa6ff736f6c631567cbbcea5ec9b55913a",
+      "prev": "2978d154ee00be47c5339184e68243b00c721b1a40bef66fefd8f2b57405268a",
+      "link": "5d5169fd75b84c675b1729a128dbaf9e8aceb2e43d060e903998e75b167bf3fe"
+    },
+    {
+      "file": "outputs/scored_test_txns.csv",
+      "sha256": "81ed0fd6d420145bc3c88c2f04d9a1ca22b764026c1d520e25cf19a8fe4010e8",
+      "prev": "5d5169fd75b84c675b1729a128dbaf9e8aceb2e43d060e903998e75b167bf3fe",
+      "link": "5e90e15cde7d80ddee5eed9b035c3128b9ed1273adca15686af9c1574a0058b0"
+    },
+    {
+      "file": "deliverables/Fraud_vs_Conversion_Unit_Economics.xlsx",
+      "sha256": "5ce606ee7ae84c21d8ae46c0295831fe9697a72a85569e55668c4c04b338587a",
+      "prev": "5e90e15cde7d80ddee5eed9b035c3128b9ed1273adca15686af9c1574a0058b0",
+      "link": "c478b79818888880b27b940f84a168a7e4d35dbbd6e285cdf6fcc5925edc0e62"
+    },
+    {
+      "file": "deliverables/Executive_Strategy_Deck.pdf",
+      "sha256": "061a1f6d5458f6c016a3737817825a8892c56eaf7a535c253bbcf6785646f74a",
+      "prev": "c478b79818888880b27b940f84a168a7e4d35dbbd6e285cdf6fcc5925edc0e62",
+      "link": "42e5058ced683433ad6b53ae6fafe17de36b78a8e9b9bee371a6404cec7c0dcb"
+    }
+  ]
+}

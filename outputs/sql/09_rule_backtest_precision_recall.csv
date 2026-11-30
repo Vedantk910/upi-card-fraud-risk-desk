@@ -1,0 +1,4 @@
+strategy,n_fraud,n_legit,tp,fp,n_stepup,precision_pct,recall_pct,fpr_pct,prevented_fraud_gmv_inr,blocked_legit_gmv_inr
+01_baseline_no_rules,1800.0,98200.0,0.0,0.0,0.0,,0.0,0.0,0.0,0.0
+02_rules_only_hard_block,1800.0,98200.0,1461.0,1053.0,0.0,58.11,81.17,1.07,8644695.0,21814550.0
+03_tiered_block_stepup,1800.0,98200.0,211.0,0.0,2303.0,100.0,11.72,0.0,2046600.0,0.0

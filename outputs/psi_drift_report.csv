@@ -1,0 +1,17 @@
+feature,psi_w1_vs_w4,interpretation
+log_amount,0.0012,stable
+account_age_days,0.0005,stable
+hour,0.001,stable
+rail_CC,0.0,constant
+rail_DC,0.0,constant
+rail_WALLET,0.0,constant
+mcc_Gaming_RMG,0.0,constant
+mcc_Travel,0.0,constant
+mcc_Electronics,0.0,constant
+mcc_Digital_Goods,0.0,constant
+mcc_Bill_Pay,0.0,constant
+mcc_Grocery_QuickCom,0.0,constant
+vel_15min_device,0.0005,stable
+vel_users_15min,0.0,constant
+ip_probes_30m,0.0,constant
+p_score_lgbm,0.0003,stable

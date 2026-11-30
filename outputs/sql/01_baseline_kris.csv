@@ -1,0 +1,2 @@
+total_txns,total_gmv_cr,gross_fraud_gmv_cr,gross_fraud_bps,chargeback_bps,net_writeoff_bps
+100000,23.35,1.05,451.4,364.65,235.28
